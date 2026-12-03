@@ -1,0 +1,85 @@
+<!-- Creado por Edwin Josue Sanchez Viano -->
+<!-- sanchez viano edwin josue -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen de HTML — 20 Preguntas (Calificación sobre 10)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <canvas id="fondoCanvas" aria-hidden="true"></canvas>
+
+  <main class="contenedor">
+    <header class="encabezado">
+      <p class="etiqueta">Evaluación Interactiva • HTML</p>
+      <h1>Examen de HTML</h1>
+      <p class="subtitulo">
+        {{ total_preguntas }} preguntas • Cada respuesta correcta vale <strong>{{ puntos_por_pregunta }}</strong> puntos • Calificación máxima: <strong>10</strong>
+      </p>
+      <div class="barra-progreso-wrap">
+        <div class="barra-progreso-info">
+          <span id="contadorRespondidas">Respondidas: 0 / {{ total_preguntas }}</span>
+          <span id="progresoPorcentaje">0%</span>
+        </div>
+        <div class="barra-progreso">
+          <div id="barraRelleno" class="barra-relleno"></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="panelResultado" class="resultado oculto" aria-live="polite">
+      <div class="resultado-cabecera">
+        <div>
+          <p class="resultado-etiqueta">Resultado Final</p>
+          <h2 id="textoCalificacion">Calificación: 0 / 10</h2>
+          <p id="textoAciertos">0 de {{ total_preguntas }} aciertos ({{ puntos_por_pregunta }} pts c/u)</p>
+        </div>
+        <div id="badgeCalificacion" class="badge">0.0</div>
+      </div>
+      <div class="acciones-resultado">
+        <button type="button" id="btnReiniciar" class="btn btn-secundario">Reintentar examen</button>
+      </div>
+    </section>
+
+    <form id="formExamen" data-total="{{ total_preguntas }}">
+      {% for q in preguntas %}
+      <article class="tarjeta-pregunta" id="card-{{ q.id }}" data-qid="{{ q.id }}">
+        <div class="pregunta-header">
+          <span class="numero-pregunta">Pregunta {{ q.id }}</span>
+          <span class="valor-pregunta">{{ puntos_por_pregunta }} pts</span>
+        </div>
+        <h2 class="enunciado">{{ q.pregunta }}</h2>
+
+        <div class="opciones">
+          {% for opcion in q.opciones %}
+          <label class="opcion" for="q{{ q.id }}_op{{ loop.index0 }}">
+            <input
+              type="radio"
+              id="q{{ q.id }}_op{{ loop.index0 }}"
+              name="pregunta_{{ q.id }}"
+              value="{{ loop.index0 }}"
+            />
+            <span class="letra-opcion">{{ ["A", "B", "C", "D"][loop.index0] }}</span>
+            <span class="texto-opcion"><code>{{ opcion }}</code></span>
+          </label>
+          {% endfor %}
+        </div>
+
+        <p class="retroalimentacion oculto" id="feedback-{{ q.id }}"></p>
+      </article>
+      {% endfor %}
+
+      <div class="pie-enviar">
+        <p id="avisoFaltantes" class="aviso oculto"></p>
+        <button type="submit" id="btnCalificar" class="btn btn-primario">
+          Calificar examen
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

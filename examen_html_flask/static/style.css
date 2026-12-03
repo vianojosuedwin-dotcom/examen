@@ -1,0 +1,315 @@
+/* Creado por Edwin Josue Sanchez Viano */
+/* sanchez viano edwin josue */
+
+:root {
+  --bg-oscuro: #071326;
+  --bg-medio: #0d2347;
+  --tarjeta: rgba(13, 35, 71, 0.88);
+  --tarjeta-borde: rgba(96, 165, 250, 0.25);
+  --azul-claro: #60a5fa;
+  --azul-acento: #2563eb;
+  --azul-hover: #1d4ed8;
+  --texto: #eff6ff;
+  --texto-suave: #bfdbfe;
+  --correcto-bg: rgba(16, 185, 129, 0.16);
+  --correcto-borde: #34d399;
+  --incorrecto-bg: rgba(239, 68, 68, 0.16);
+  --incorrecto-borde: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(160deg, var(--bg-oscuro) 0%, var(--bg-medio) 55%, #091a36 100%);
+  color: var(--texto);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+#fondoCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contenedor {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.encabezado,
+.resultado,
+.tarjeta-pregunta {
+  background: var(--tarjeta);
+  border: 1px solid var(--tarjeta-borde);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(2, 8, 23, 0.45);
+}
+
+.encabezado {
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--azul-claro);
+  margin-bottom: 0.4rem;
+}
+
+.encabezado h1 {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  margin-bottom: 0.4rem;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  font-size: 0.98rem;
+}
+
+.barra-progreso-wrap {
+  margin-top: 1.25rem;
+}
+
+.barra-progreso-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.4rem;
+}
+
+.barra-progreso {
+  height: 10px;
+  background: rgba(15, 23, 42, 0.75);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.barra-relleno {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  transition: width 0.25s ease;
+}
+
+.resultado {
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  border-color: var(--azul-claro);
+}
+
+.resultado-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.resultado-etiqueta {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--azul-claro);
+  font-weight: 700;
+}
+
+.resultado h2 {
+  font-size: 1.75rem;
+  margin: 0.15rem 0;
+}
+
+.resultado p {
+  color: var(--texto-suave);
+}
+
+.badge {
+  background: rgba(37, 99, 235, 0.28);
+  border: 2px solid var(--azul-claro);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  padding: 0.7rem 1.15rem;
+  border-radius: 14px;
+  min-width: 92px;
+  text-align: center;
+}
+
+.acciones-resultado {
+  margin-top: 1.15rem;
+}
+
+.tarjeta-pregunta {
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1.1rem;
+  transition: border-color 0.2s ease;
+}
+
+.tarjeta-pregunta.correcta {
+  border-color: var(--correcto-borde);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.11), var(--tarjeta));
+}
+
+.tarjeta-pregunta.incorrecta {
+  border-color: var(--incorrecto-borde);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.11), var(--tarjeta));
+}
+
+.pregunta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.numero-pregunta {
+  font-weight: 700;
+  color: var(--azul-claro);
+}
+
+.valor-pregunta {
+  background: rgba(37, 99, 235, 0.22);
+  color: var(--texto-suave);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.enunciado {
+  font-size: 1.08rem;
+  margin-bottom: 1rem;
+}
+
+.opciones {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.opcion:hover {
+  background: rgba(37, 99, 235, 0.22);
+  border-color: var(--azul-claro);
+}
+
+.opcion input[type="radio"] {
+  accent-color: var(--azul-claro);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.letra-opcion {
+  font-weight: 700;
+  color: var(--azul-claro);
+  min-width: 18px;
+}
+
+.texto-opcion code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.94rem;
+  color: var(--texto);
+}
+
+.opcion.opcion-correcta {
+  background: var(--correcto-bg);
+  border-color: var(--correcto-borde);
+}
+
+.opcion.opcion-incorrecta {
+  background: var(--incorrecto-bg);
+  border-color: var(--incorrecto-borde);
+}
+
+.retroalimentacion {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--texto-suave);
+}
+
+.pie-enviar {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.aviso {
+  color: #fca5a5;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primario {
+  background: var(--azul-acento);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+.btn-primario:hover {
+  background: var(--azul-hover);
+}
+
+.btn-secundario {
+  background: rgba(96, 165, 250, 0.18);
+  color: var(--texto);
+  border: 1px solid var(--azul-claro);
+  padding: 0.65rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.btn-secundario:hover {
+  background: rgba(96, 165, 250, 0.3);
+}
+
+.oculto {
+  display: none;
+}
